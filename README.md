@@ -5,6 +5,22 @@ Evaluate model responses, store test results, and compare results across runs.
 [![CI](https://github.com/sahelmain/DriftWatch/actions/workflows/ci.yml/badge.svg)](https://github.com/sahelmain/DriftWatch/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+[Watch the 20-second demo](https://sahelmain.github.io/DriftWatch/) · [Try the comparison](https://sahelmain.github.io/DriftWatch/explore/)
+
+## Compare two evaluation runs
+
+Two versions of a support assistant each pass eight of ten tests. One reply drops the refund window while another starts asking for an order number. The sample shows how a stable pass rate can hide both changes.
+
+On **Runs** or **Demo**, choose **Compare JSON runs**. You can also open the standalone comparison above. Select **Regressions** or **Fixes**, then expand a test for its model, latency and failure messages.
+
+To compare your own runs, save each CLI export separately and select **Open JSON files**. For example, run the following command before and after a change, using `candidate.json` for the second file.
+
+```bash
+driftwatch run suite.yml --output json > baseline.json
+```
+
+The CLI can return status 1 when checks fail and still write valid results. Choose two JSON files of up to 10 MiB each from the same suite. The viewer pairs tests by exact, unique name and reports added or removed tests separately. Pass rates use matched cases only, even if the model changed. Keep test definitions consistent across runs. The standalone viewer processes files in the browser without uploading them.
+
 ## Features
 
 - **Evaluations** — define test suites in YAML and run them locally or through the website

@@ -14,6 +14,7 @@ export const APP_ROUTES = {
 export const PUBLIC_ROUTES = {
   home: "/",
   demo: "/demo",
+  compare: "/compare",
   truthfulQaResearch: "/research/truthfulqa",
   login: "/login",
 } as const;

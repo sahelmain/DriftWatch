@@ -57,6 +57,9 @@ export default function PublicDemoPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
+            <Link to={PUBLIC_ROUTES.compare} className="btn-secondary">
+              Compare JSON runs
+            </Link>
             <Link
               to={PUBLIC_ROUTES.truthfulQaResearch}
               className="btn-secondary inline-flex items-center gap-2"

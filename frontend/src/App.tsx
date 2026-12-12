@@ -21,6 +21,7 @@ const AlertsPage = lazy(() => import("./pages/AlertsPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const RunsPage = lazy(() => import("./pages/RunsPage"));
 const PoliciesPage = lazy(() => import("./pages/PoliciesPage"));
+const RunComparisonPage = lazy(() => import("./pages/RunComparisonPage"));
 const PublicDemoPage = lazy(() => import("./pages/PublicDemoPage"));
 const TruthfulQaResearchPage = lazy(() => import("./pages/TruthfulQaResearchPage"));
 const PUBLIC_DEMO_SESSION_ENABLED =
@@ -129,6 +130,7 @@ export default function App() {
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path={PUBLIC_ROUTES.home} element={<Navigate to={APP_ROUTES.root} replace />} />
+          <Route path={PUBLIC_ROUTES.compare} element={<RunComparisonPage />} />
           <Route path={PUBLIC_ROUTES.demo} element={<PublicDemoPage />} />
           <Route
             path={PUBLIC_ROUTES.truthfulQaResearch}
