@@ -248,7 +248,7 @@
   color: var(--mint);
 }
 .dw-grid > svg,
-.dw-comparison [data-change] {
+.dw-comparison :where([data-change]) {
   color: var(--muted);
 }
 .dw-test-name {
@@ -373,6 +373,7 @@
   }
   .dw-divider {
     padding: 0.21rem;
+    top: 44%;
   }
   .dw-grid {
     padding: 0.85rem 0.26rem;
@@ -397,6 +398,7 @@
     margin-top: 1rem;
   }
   .dw-filters button {
+    min-height: 44px;
     font-size: 0.83rem;
     gap: 0.3rem;
   }
@@ -418,8 +420,25 @@
   .dw-grid {
     grid-template-columns: minmax(0, 1fr) 3.05rem 3.05rem 1rem;
   }
+  .dw-divider {
+    display: none;
+  }
   .dw-action svg,
   .dw-grid :is(.dw-pass, .dw-fail) svg {
     display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .dw-track span {
+    border: 1px solid CanvasText;
+  }
+  .dw-track .dw-bad {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .dw-filters button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }
