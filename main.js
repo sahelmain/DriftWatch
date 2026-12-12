@@ -43,9 +43,12 @@ markChapter();
 
 const cells = [...document.querySelectorAll(".cell")];
 const pins = [...document.querySelectorAll(".pin")];
+const total = cells.length / 2;
+let selected = 0;
 function inspect(index) {
+  selected = index;
   const first = cells[index],
-    last = cells[index + 10];
+    last = cells[index + total];
   const before = first.classList.contains("pass"),
     after = last.classList.contains("pass");
   cells.forEach((c) =>
@@ -61,6 +64,9 @@ function inspect(index) {
       : after
         ? "Fixed"
         : "Regression";
+  document.querySelector("#position").textContent = index + 1 + " / " + total;
+  document.querySelector("#status").textContent =
+    "Test " + (index + 1) + " of " + total + ". " + tag.textContent + ".";
   document.querySelector("#test-title").textContent = first.dataset.name;
   document.querySelector("#test-detail").textContent = first.dataset.reason;
 }
@@ -70,6 +76,28 @@ cells.forEach((c) =>
 pins.forEach((pin) =>
   pin.addEventListener("click", () => inspect(+pin.dataset.test)),
 );
+
+document.querySelectorAll("[data-delta]").forEach((button) => {
+  button.addEventListener("click", () =>
+    inspect((selected + +button.dataset.delta + total) % total),
+  );
+});
+document.querySelector(".pairs").addEventListener("keydown", (event) => {
+  const cell = event.target.closest(".cell");
+  if (!cell || event.metaKey || event.altKey || event.ctrlKey) return;
+  const current = +cell.dataset.index;
+  const next = {
+    ArrowRight: (current + 1) % total,
+    ArrowLeft: (current + total - 1) % total,
+    Home: 0,
+    End: total - 1,
+  }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  const start = cells.indexOf(cell) >= total ? total : 0;
+  cells[start + next].focus();
+  inspect(next);
+});
 
 // Decorative paired signals. Only the linked labels correspond to individual tests.
 const canvas = document.querySelector(".signal canvas");

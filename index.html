@@ -42,9 +42,10 @@
     <script src="main.js" defer></script>
     <noscript
       ><style>
+        .steps,
         .action.play,
         .signal,
-        .atlas {
+        .hint span:first-child {
           display: none;
         }
         .hero {
@@ -135,9 +136,8 @@
             <p class="eyebrow">LLM evaluation</p>
             <h1 id="intro">Same pass rate.<span>Different failures.</span></h1>
             <p class="lede">
-              Compare two LLM runs test by test. See which responses improved
-              and which ones started failing, even when the score stayed the
-              same.
+              Both runs passed 8 of 10 tests. The updated support assistant asks
+              for an order number but leaves out the 30-day refund window.
             </p>
             <div class="actions">
               <button type="button" class="action play" aria-haspopup="dialog">
@@ -703,16 +703,64 @@
                 </div>
               </div>
             </div>
-            <div class="outcome" aria-live="polite" aria-atomic="true">
-              <p id="result" class="regression">Regression</p>
-              <h3 id="test-title">Refund window</h3>
-              <p id="test-detail">
-                The new reply omits the 30-day refund window.
-              </p>
+            <div class="outcome">
+              <div class="outcome-line">
+                <p id="result" class="regression">Regression</p>
+                <div class="steps" role="group" aria-label="Browse tests">
+                  <button
+                    type="button"
+                    aria-label="Previous test"
+                    data-delta="-1"
+                    aria-controls="test-title test-detail"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m14 6-6 6 6 6" />
+                    </svg>
+                  </button>
+                  <span id="position" aria-hidden="true">1 / 10</span>
+                  <button
+                    type="button"
+                    aria-label="Next test"
+                    data-delta="1"
+                    aria-controls="test-title test-detail"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m10 6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div aria-live="polite" aria-atomic="true">
+                <span class="sr" id="status">Test 1 of 10. Regression.</span>
+                <h3 id="test-title">Refund window</h3>
+                <p id="test-detail">
+                  The new reply omits the 30-day refund window.
+                </p>
+              </div>
             </div>
           </div>
           <div class="hint">
-            <span>Select a test to see what changed.</span
+            <span>Choose a test or use the arrows to see what changed.</span
             ><span
               >10 tests &nbsp; / &nbsp; 1 regression &nbsp; / &nbsp; 1 fix</span
             >
